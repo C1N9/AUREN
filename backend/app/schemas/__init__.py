@@ -3,6 +3,9 @@ from backend.app.schemas.requests import (
     LiquidityRequest,
     AIReportRequest,
     WalletRequest,
+    AttestEncodeRequest,
+    AttestDecodeRequest,
+    RebalanceRequest,
 )
 
 __all__ = [
@@ -10,4 +13,7 @@ __all__ = [
     "LiquidityRequest",
     "AIReportRequest",
     "WalletRequest",
+    "AttestEncodeRequest",
+    "AttestDecodeRequest",
+    "RebalanceRequest",
 ]

@@ -22,6 +22,8 @@ interface DashboardShellProps {
   onNewPortfolio: () => void;
   onOpenWallet: () => void;
   onOpenBuilder: () => void;
+  onOpenAttest?: () => void;
+  onOpenShare?: () => void;
   onApplyPreset: (weights: Record<string, number>, name: string) => void;
   onDismissError: () => void;
   children: ReactNode;
@@ -39,6 +41,8 @@ export function DashboardShell({
   onNewPortfolio,
   onOpenWallet,
   onOpenBuilder,
+  onOpenAttest,
+  onOpenShare,
   onApplyPreset,
   onDismissError,
   children,
@@ -78,6 +82,8 @@ export function DashboardShell({
               onNewPortfolio={onNewPortfolio}
               onOpenWallet={onOpenWallet}
               onOpenBuilder={onOpenBuilder}
+              onOpenAttest={onOpenAttest}
+              onOpenShare={onOpenShare}
               onApplyPreset={onApplyPreset}
             />
           </div>

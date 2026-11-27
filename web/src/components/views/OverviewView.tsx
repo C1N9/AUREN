@@ -4,11 +4,14 @@ import { useState } from "react";
 import {
   ArrowUpRight,
   Calculator,
+  RefreshCw,
+  Share2,
   ShieldAlert,
   TrendingDown,
   BarChart3,
   Layers,
   Activity,
+  Zap,
 } from "lucide-react";
 import { formatNumber, formatPercent, formatSignedPercent } from "@/lib/format";
 import { cn } from "@/lib/cn";
@@ -18,6 +21,9 @@ import { Button } from "@/components/ui/Button";
 import { RiskBadge } from "@/components/ui/RiskBadge";
 import { Panel, PanelHeader } from "@/components/ui/Panel";
 import { NumbersUsedDrawer } from "@/components/drawer/NumbersUsedDrawer";
+import { O1RebalanceModal } from "@/components/modals/O1RebalanceModal";
+import { OnchainAttestModal } from "@/components/modals/OnchainAttestModal";
+import { ShareScorecardModal } from "@/components/modals/ShareScorecardModal";
 import { HistoricalCharts } from "@/components/dashboard/charts/HistoricalCharts";
 import { RiskGauge } from "@/components/dashboard/charts/RiskGauge";
 import { Treemap } from "@/components/dashboard/charts/Treemap";
@@ -38,6 +44,9 @@ export function OverviewView({
   onNavigateTab,
 }: OverviewViewProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [attestOpen, setAttestOpen] = useState(false);
+  const [o1Open, setO1Open] = useState(false);
   const rankedHits = [...data.hits].sort((a, b) => b[0] - a[0]);
   const worstStress = Object.entries(data.stress).sort((a, b) => a[1] - b[1])[0];
   const worstDrawdown = Math.min(...(data.drawdown_series.length ? data.drawdown_series : [0]));
@@ -58,7 +67,19 @@ export function OverviewView({
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <Button variant="primary" onClick={() => setAttestOpen(true)} className="text-xs">
+            <Zap aria-hidden="true" className="h-3.5 w-3.5 mr-1" />
+            Attest On-Chain (Base)
+          </Button>
+          <Button variant="secondary" onClick={() => setO1Open(true)} className="text-xs">
+            <RefreshCw aria-hidden="true" className="h-3.5 w-3.5 text-gold mr-1" />
+            o1 Rebalance
+          </Button>
+          <Button variant="secondary" onClick={() => setShareOpen(true)} className="text-xs">
+            <Share2 aria-hidden="true" className="h-3.5 w-3.5 text-gold mr-1" />
+            Share to X
+          </Button>
           <Button variant="secondary" onClick={() => setDrawerOpen(true)} className="text-xs">
             <Calculator aria-hidden="true" className="h-3.5 w-3.5 text-gold mr-1" />
             Formula &amp; Audit Trail
@@ -316,6 +337,24 @@ export function OverviewView({
         isOpen={drawerOpen}
         onClose={() => setDrawerOpen(false)}
         data={data}
+      />
+      <ShareScorecardModal
+        isOpen={shareOpen}
+        onClose={() => setShareOpen(false)}
+        data={data}
+        portfolioName={portfolioName}
+      />
+      <OnchainAttestModal
+        isOpen={attestOpen}
+        onClose={() => setAttestOpen(false)}
+        data={data}
+        portfolioName={portfolioName}
+      />
+      <O1RebalanceModal
+        isOpen={o1Open}
+        onClose={() => setO1Open(false)}
+        data={data}
+        portfolioName={portfolioName}
       />
     </div>
   );

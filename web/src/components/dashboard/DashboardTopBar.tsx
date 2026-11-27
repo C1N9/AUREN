@@ -7,7 +7,9 @@ import {
   ChevronDown,
   Layers3,
   Plus,
+  Share2,
   Wallet,
+  Zap,
 } from "lucide-react";
 import { PRESETS } from "@/lib/presets";
 import { cn } from "@/lib/cn";
@@ -23,6 +25,8 @@ interface DashboardTopBarProps {
   onNewPortfolio: () => void;
   onOpenWallet: () => void;
   onOpenBuilder: () => void;
+  onOpenAttest?: () => void;
+  onOpenShare?: () => void;
   onApplyPreset: (weights: Record<string, number>, name: string) => void;
 }
 
@@ -42,6 +46,8 @@ export function DashboardTopBar({
   onNewPortfolio,
   onOpenWallet,
   onOpenBuilder,
+  onOpenAttest,
+  onOpenShare,
   onApplyPreset,
 }: DashboardTopBarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -160,6 +166,28 @@ export function DashboardTopBar({
 
         {/* Right Action Tools */}
         <div className="flex items-center gap-2">
+          {onOpenAttest && (
+            <button
+              type="button"
+              onClick={onOpenAttest}
+              className="flex items-center gap-1.5 rounded-lg border border-gold/50 bg-gold/15 px-3 py-1.5 text-xs font-semibold text-highlight transition-colors hover:border-gold hover:bg-gold/25"
+            >
+              <Zap className="h-3.5 w-3.5 text-gold" />
+              <span className="hidden md:inline">Attest On-Chain</span>
+            </button>
+          )}
+
+          {onOpenShare && (
+            <button
+              type="button"
+              onClick={onOpenShare}
+              className="hidden sm:flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:border-gold/40"
+            >
+              <Share2 className="h-3.5 w-3.5 text-gold" />
+              <span className="hidden lg:inline">Share to X</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onOpenBuilder}

@@ -16,6 +16,8 @@ import { SlidesView } from "@/components/views/SlidesView";
 import { DocsProofView } from "@/components/views/DocsProofView";
 import { PortfolioBuilderModal } from "@/components/modals/PortfolioBuilderModal";
 import { WalletConnectModal } from "@/components/modals/WalletConnectModal";
+import { OnchainAttestModal } from "@/components/modals/OnchainAttestModal";
+import { ShareScorecardModal } from "@/components/modals/ShareScorecardModal";
 import { NavigationProvider } from "@/lib/navigationContext";
 import type { NavItemKey } from "@/lib/navigationTypes";
 import {
@@ -84,6 +86,8 @@ export function Workstation({
   const [error, setError] = useState<string | null>(null);
   const [builderOpen, setBuilderOpen] = useState(openBuilder);
   const [walletOpen, setWalletOpen] = useState(false);
+  const [attestOpen, setAttestOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
   const [simulation, setSimulation] = useState<SimulationComparison | null>(null);
 
   const wallet = useWallet();
@@ -222,6 +226,8 @@ export function Workstation({
         onNewPortfolio={() => setBuilderOpen(true)}
         onOpenWallet={() => setWalletOpen(true)}
         onOpenBuilder={() => setBuilderOpen(true)}
+        onOpenAttest={() => setAttestOpen(true)}
+        onOpenShare={() => setShareOpen(true)}
         onApplyPreset={handleApplyPortfolio}
         onDismissError={() => setError(null)}
       >
@@ -287,6 +293,18 @@ export function Workstation({
         onDisconnect={wallet.disconnect}
         onSelectPortfolio={handleApplyPortfolio}
         hasProvider={wallet.hasProvider}
+      />
+      <OnchainAttestModal
+        isOpen={attestOpen}
+        onClose={() => setAttestOpen(false)}
+        data={data}
+        portfolioName={portfolioName}
+      />
+      <ShareScorecardModal
+        isOpen={shareOpen}
+        onClose={() => setShareOpen(false)}
+        data={data}
+        portfolioName={portfolioName}
       />
     </NavigationProvider>
   );

@@ -1,7 +1,8 @@
 import logging
 import os
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 from starlette.staticfiles import StaticFiles
 
 from engine.env import load_env
@@ -62,7 +63,10 @@ if os.path.isdir(FRONTEND_DIR):
 
 
 @app.get("/", tags=["Health & Info"])
-def root():
+def root(request: Request):
+    accept = request.headers.get("accept", "")
+    if "text/html" in accept and "application/json" not in accept:
+        return RedirectResponse(url="/dashboard", status_code=307)
     return {
         "name": settings.PROJECT_NAME,
         "version": settings.VERSION,
